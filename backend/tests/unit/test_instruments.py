@@ -56,3 +56,13 @@ def test_rejects_empty_string():
 def test_rejects_no_root():
     with pytest.raises(ValueError):
         parse_occ_symbol("270115C00250000")
+
+
+def test_rejects_negative_strike():
+    with pytest.raises(ValueError):
+        parse_occ_symbol("AAPL  270115C-0250000")
+
+
+def test_rejects_space_in_date():
+    with pytest.raises(ValueError):
+        parse_occ_symbol("AAPL  2701 5C00250000")
