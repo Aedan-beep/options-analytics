@@ -28,10 +28,10 @@ def parse_occ_symbol(symbol: str) -> OptionsContract:
     if option_type not in ("C", "P"):
         raise ValueError(f"Option Type must be 'C' (Call) or 'P' (Put): {option_type}")
 
-    strike = symbol[-8:]
+    strike_text = symbol[-8:]
     if not strike.isdigit():
         raise ValueError(f"Strike must be only digits: {strike!r}")
-    strike = Decimal(strike) / 1000
+    strike = Decimal(strike_text) / 1000
 
     return OptionsContract(
         root=root, exp_date=exp_date, option_type=option_type, strike=strike
