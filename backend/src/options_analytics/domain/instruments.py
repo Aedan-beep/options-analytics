@@ -30,7 +30,7 @@ def parse_occ_symbol(symbol: str) -> OptionsContract:
 
     strike_text = symbol[-8:]
     if not strike_text.isdigit():
-        raise ValueError(f"Strike must be only digits: {strike!r}")
+        raise ValueError(f"Strike must be only digits: {strike_test!r}")
     strike = Decimal(strike_text) / 1000
 
     return OptionsContract(
